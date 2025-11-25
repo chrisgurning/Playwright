@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test.use({
-  storageState: '/Users/guminga/Documents/QA/Playwright_Automation/playwright/.auth/user.json'
+  storageState: '/Users/guminga/Documents/QA/Playwright/tests/playwright/.auth/user.json'
 });
 
 const randomUsername = `john_wick${Math.floor(Math.random() * 10000)}`
@@ -15,7 +15,7 @@ test('create Admin', async ({ page }) => {
   await page.getByRole('option', { name: 'Enabled' }).click();
   await page.getByRole('textbox', { name: 'Type for hints...' }).click();
   await page.getByRole('textbox', { name: 'Type for hints...' }).fill('John');
-  await page.getByText('John W Wick').click();
+  await page.getByRole('option', { name: 'John Doe' }).first().click();
   await page.getByRole('textbox').nth(2).fill(randomUsername);
   await page.getByRole('textbox').nth(3).fill('1234567John');
   await page.getByRole('textbox').nth(4).fill('1234567John');

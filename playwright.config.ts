@@ -38,7 +38,17 @@ export default defineConfig({
     // Setup project
     { 
       name: 'setup',
-     testMatch: ['Setup/**/*.setup.ts'] },
+      testMatch: ['Setup/*.setup.ts'] 
+    },
+
+    { 
+      name: 'test',
+      testMatch: ['Dashboard/*.spec.ts'] 
+    },
+    { 
+      name: 'API',
+      testMatch: ['API/*.spec.ts'] 
+    },
 
     {
       name: 'chromium',
