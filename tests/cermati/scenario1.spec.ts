@@ -18,17 +18,17 @@ test('test', async ({ page }) => {
     await page.getByRole('button', { name: 'Apply Filters' }).click();
     await page.getByRole('button', { name: 'filters applied' }).click();
 
-    // Verifikasi Condition
+    // Verify Condition
     await expect(
     page.getByText(/^Condition:\s*New/i)
     ).toBeVisible();
 
-    // Verifikasi Price
+    // Verify Price
     await expect(
     page.getByText(/^Price:\s*(Under|\$.*to\s*\$)/i)
     ).toBeVisible();
 
-    // Verifikasi Item location
+    // Verify Item location
     await expect(
     page.getByText(/^Item location:\s*US Only/i)
     ).toBeVisible();

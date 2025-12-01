@@ -10,12 +10,15 @@ test('Scenario 2 - Search MacBook with category and verify first result', async 
 
     await page.getByRole('button', { name: /^search$/i }).click();
 
+    // Verify get label "results for macbook"
     await expect(
         page.getByText(/results for macbook/i)
     ).toBeVisible();
 
+    // Verify current page on selected category
     await expect(page.getByText('Selected categoryComputers/')).toBeVisible();
 
+    // Verify first item title is macbook
     const firstItem = page.getByRole('link', {
         name: /macbook/i
     }).first();
